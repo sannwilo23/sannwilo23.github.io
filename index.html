@@ -461,9 +461,9 @@
   /* ---------- 이벤트 정의 (KST) ---------- */
   var EVENTS = [
     { title:"컴활 2급 필기시험", y:2026, m:12, d:8,  h:null, mi:null, note:"국가기술자격 필기" },
-    { title:"피부과 예약",      y:2026, m:12, d:12, h:14,  mi:0,    note:"오후 2시" },
-    { title:"정기검진",         y:2026, m:12, d:21, h:12,  mi:0,    note:"오후 12시" },
-    { title:"가족 기념일",      y:2027, m:1,  d:13, h:null, mi:null, note:"매년 기억" }
+    { title:"피부과 예약",      y:2026, m:12, d:12, h:14,  mi:0,    note:"" },
+    { title:"정기검진",         y:2026, m:12, d:21, h:12,  mi:0,    note:"" },
+    { title:"가족 기념일",      y:2027, m:1,  d:13, h:null, mi:null, note:"가족 일정" }
   ];
 
   function ddayLabel(diff){
@@ -505,6 +505,7 @@
       var dateStr = (p.m) + "월 " + p.d + "일 (" + WD[p.dow] + ")";
       if (e.h !== null) dateStr += " " + pad(p.h) + ":" + pad(p.mi);
 
+      var metaStr = dateStr + (e.note ? " · " + e.note : "");
       var left = "";
       if (diff >= 0) {
         var rt = e.h !== null ? remainText(when, now) : null;
@@ -520,7 +521,7 @@
                 '<div class="when"><div class="dday">' + ddayLabel(diff) + '</div>' +
                   '<div class="wd">' + (diff === 0 ? "오늘" : (p.m + "/" + p.d)) + '</div></div>' +
                 '<div class="body"><p class="title">' + e.title + '</p>' +
-                  '<p class="meta">' + dateStr + ' · ' + e.note + '</p>' +
+                  '<p class="meta">' + metaStr + '</p>' +
                   left +
                 '</div>' +
               '</article>';
@@ -577,9 +578,7 @@
   }
   var saved = null;
   try { saved = localStorage.getItem("bik-theme"); } catch(e) {}
-  if (!saved) {
-    saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
-  }
+  if (!saved) saved = "dark";
   applyTheme(saved);
 
   document.getElementById("themeBtn").addEventListener("click", function(){
