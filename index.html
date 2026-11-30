@@ -217,6 +217,8 @@
     color:var(--emerald);
   }
   .ev.soon .dday{color:var(--amber)}
+  .ev.now .bar{background:linear-gradient(#ef4444,var(--amber))}
+  .ev.now .dday{color:#ef4444}
   .ev.past{opacity:.5}
   .ev.is-today .dday{color:#ef4444}
   .ev .wd{font-size:10.5px;color:var(--muted-2);font-weight:600;margin-top:2px}
@@ -319,7 +321,7 @@
       <div class="mark" aria-hidden="true">ㅂ</div>
       <div class="brand-txt">
         <h1>비크 <span class="sub">(ㅂ) · AI 비서실 상황판</span></h1>
-        <p id="updated">최종 업데이트 2026-11-30 22:30 KST</p>
+        <p id="updated">최종 업데이트 2026-11-30 23:13 KST</p>
       </div>
     </div>
     <div class="top-right">
@@ -379,7 +381,7 @@
   <section aria-labelledby="s-dday">
     <div class="sec-head">
       <h3 id="s-dday"><i>⏳</i> 다가오는 일정</h3>
-      <span class="count">자동 D-Day 계산</span>
+      <span class="count">12월 6건 · 자동 D-Day 계산</span>
     </div>
     <div class="grid g-auto" id="events"></div>
   </section>
@@ -401,10 +403,12 @@
     </div>
     <div class="card rv">
       <ul class="list">
-        <li><span class="ico ok">✓</span><span class="lt">전력퀴즈 1차 응모 완료<small>공공기관 이벤트 응모</small></span><span class="tag">응모</span></li>
-        <li><span class="ico ok">✓</span><span class="lt">성평등가족부 11월 퀴즈 응모 완료<small>월간 퀴즈 참여</small></span><span class="tag">응모</span></li>
-        <li><span class="ico ok">✓</span><span class="lt">쿠팡 구매 후기 3건 등록 완료<small>포인트 +163점 적립</small></span><span class="tag">+163P</span></li>
-        <li><span class="ico ok">✓</span><span class="lt">Notion <b>일정</b> DB 4건 동기화 완료<small>허브 간 일정 정합성 확인</small></span><span class="tag">동기화</span></li>
+        <li><span class="ico ok">✓</span><span class="lt">쿠팡 구매 후기 3건 등록 완료<small>리뷰 점수 +163점 적립</small></span><span class="tag">+163P</span></li>
+        <li><span class="ico ok">✓</span><span class="lt">알라딘 마일리지 1,000원 전액 적립금 전환<small>적립금 잔액 2,910원 · 유효기간 2027-05-30</small></span><span class="tag">2,910원</span></li>
+        <li><span class="ico ok">✓</span><span class="lt">11월 마감 공공기관 퀴즈 2건 응모<small>전력퀴즈 · 성평등가족부 월간 퀴즈</small></span><span class="tag">11월</span></li>
+        <li><span class="ico ok">✓</span><span class="lt">12월 공공기관 퀴즈 응모<small>국민연금 OX·초성 퀴즈 2건 등</small></span><span class="tag">12월</span></li>
+        <li><span class="ico ok">✓</span><span class="lt">Google 드라이브 578개 항목 전수 스캔<small>2027-03-02 이력서·자소서 최신화 리마인드 예약</small></span><span class="tag">578건</span></li>
+        <li><span class="ico ok">✓</span><span class="lt">Notion <b>일정</b> DB 동기화 완료<small>허브 간 일정 정합성 확인</small></span><span class="tag">동기화</span></li>
       </ul>
     </div>
   </section>
@@ -416,9 +420,9 @@
     </div>
     <div class="card rv">
       <ul class="list">
-        <li><span class="ico wait">!</span><span class="lt">12월 마감 공공기관 퀴즈 응모<small>심평원 · 국민연금 · 수원도시공사 등</small></span><span class="tag">12월</span></li>
-        <li><span class="ico wait">!</span><span class="lt">컴활 2급 시험 시간·장소 확인<small>필기 접수 정보 재확인</small></span><span class="tag">확인</span></li>
-        <li><span class="ico info">i</span><span class="lt">알라딘 미전환 마일리지 전환 확인<small>1,000원 상당 · 전환 여부 점검</small></span><span class="tag">1,000원</span></li>
+        <li><span class="ico wait">!</span><span class="lt">컴활 2급 수험표·준비물 확인<small>12/8 17:50 · 대전상공회의소</small></span><span class="tag">12/8</span></li>
+        <li><span class="ico wait">!</span><span class="lt">12월 공공기관 퀴즈 추가 응모<small>월말 마감분 점검</small></span><span class="tag">12월</span></li>
+        <li><span class="ico info">i</span><span class="lt">이력서·자소서 최신화<small>2027-03-02 안내 예약됨</small></span><span class="tag">예약</span></li>
       </ul>
     </div>
   </section>
@@ -460,10 +464,13 @@
 
   /* ---------- 이벤트 정의 (KST) ---------- */
   var EVENTS = [
-    { title:"컴활 2급 필기시험", y:2026, m:12, d:8,  h:null, mi:null, note:"국가기술자격 필기" },
-    { title:"피부과 예약",      y:2026, m:12, d:12, h:14,  mi:0,    note:"" },
-    { title:"정기검진",         y:2026, m:12, d:21, h:12,  mi:0,    note:"" },
-    { title:"가족 기념일",      y:2027, m:1,  d:13, h:null, mi:null, note:"가족 일정" }
+    { title:"중학교 친구들 모임",        y:2026, m:12, d:6,  h:11, mi:0,  eh:22, emi:30, loc:"은행동" },
+    { title:"컴퓨터활용능력 2급 필기시험", y:2026, m:12, d:8,  h:17, mi:50, eh:18, emi:30, loc:"대전상공회의소", note:"국가기술자격 필기" },
+    { title:"피부과 9회",                y:2026, m:12, d:12, h:14, mi:0,  eh:15, emi:30, loc:"" },
+    { title:"대학교 친구들 모임",        y:2026, m:12, d:18, h:18, mi:30, eh:22, emi:30, loc:"대흥동" },
+    { title:"고등학교 친구들 모임",      y:2026, m:12, d:19, h:17, mi:0,  eh:22, emi:30, loc:"봉명동" },
+    { title:"정기검진",                  y:2026, m:12, d:21, h:10, mi:50, eh:11, emi:50, loc:"" },
+    { title:"부모님 결혼기념일",          y:2027, m:1,  d:13, h:null, mi:null, loc:"", note:"가족 일정" }
   ];
 
   function ddayLabel(diff){
@@ -497,23 +504,33 @@
     list.forEach(function(item, i){
       var e = item.e, when = item.when, diff = item.diff;
       var p = kstParts(when);
+      var hasEnd = (e.eh !== undefined && e.eh !== null);
+      var end = hasEnd ? kstDate(e.y, e.m, e.d, e.eh, e.emi || 0) : null;
+      var pe = hasEnd ? kstParts(end) : null;
+      var inProgress = !!(end && when <= now && end > now);
       var cls = "ev rv";
       if (diff === 0) cls += " is-today";
       else if (diff > 0 && diff <= 14) cls += " soon";
+      if (inProgress) cls += " now";
       if (diff < 0) cls += " past";
 
       var dateStr = (p.m) + "월 " + p.d + "일 (" + WD[p.dow] + ")";
-      if (e.h !== null) dateStr += " " + pad(p.h) + ":" + pad(p.mi);
+      if (e.h !== null) {
+        dateStr += " " + pad(p.h) + ":" + pad(p.mi);
+        if (pe) dateStr += "~" + pad(pe.h) + ":" + pad(pe.mi);
+      }
 
-      var metaStr = dateStr + (e.note ? " · " + e.note : "");
+      var metaStr = [dateStr, e.loc || "", e.note || ""].filter(function(s){ return s; }).join(" · ");
       var left = "";
-      if (diff >= 0) {
-        var rt = e.h !== null ? remainText(when, now) : null;
-        left = rt
-          ? '<span class="left"><b>' + rt + '</b> 남음</span>'
-          : '<span class="left">종일 일정</span>';
-      } else {
+      if (e.h === null) {
+        left = '<span class="left">종일 일정</span>';
+      } else if (diff < 0 || (end && end <= now)) {
         left = '<span class="left">지난 일정</span>';
+      } else if (inProgress) {
+        left = '<span class="left"><b>진행 중</b></span>';
+      } else {
+        var rt = remainText(when, now);
+        left = rt ? '<span class="left"><b>' + rt + '</b> 남음</span>' : '<span class="left">곧 시작</span>';
       }
 
       html += '<article class="' + cls + '" style="animation-delay:' + (0.05*i) + 's">' +
@@ -531,7 +548,7 @@
 
   /* ---------- 자동화 스케줄 ---------- */
   var AUTO = [
-    { h:8,  mi:15, title:"Notion ↔ ChatGPT 허브 동기화", desc:"일정·메모 허브 정합성 맞춤", cls:"" },
+    { h:8,  mi:15, title:"Notion ↔ ChatGPT 허브 동기화", desc:"일정·메모 정합성 · 상황판 자동 갱신", cls:"" },
     { h:9,  mi:30, title:"매일 출석·포인트 체크", desc:"네이버페이 · 알라딘 · 신한카드 · 쿠팡", cls:"blue" }
   ];
 
