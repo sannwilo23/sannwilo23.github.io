@@ -808,6 +808,10 @@ footer a:hover{color:var(--text)}
   });
   backBtn.addEventListener('click', function(){ show('home'); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') show('home'); });
+  window.addEventListener('hashchange', function(){
+    var k = location.hash.replace('#','');
+    if (k && byKey(k)) show(k, true);
+  });
 
   /* ---------- 테마 ---------- */
   var root = document.documentElement;
