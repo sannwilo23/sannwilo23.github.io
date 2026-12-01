@@ -354,6 +354,7 @@ footer a:hover{color:var(--text)}
         <span><i class="sw" style="background:var(--good)"></i>개인</span>
         <span><i class="sw" style="background:var(--warn)"></i>검진</span>
         <span><i class="sw" style="background:var(--accent);opacity:.45"></i>기념일</span>
+        <span><i class="sw" style="background:transparent;border:1px dashed var(--bad);border-radius:50%"></i>오늘</span>
         <span class="legend-hint" style="margin-left:auto;color:var(--accent);font-weight:600">점을 눌러 확인</span>
       </div>
     </div>
@@ -551,54 +552,51 @@ footer a:hover{color:var(--text)}
   function renderTimeline(){
     var host = document.getElementById('tlx');
     if (!host) return;
-    var W = 360, H = 132;
+    var W = 360, H = 104;
     var start = dayIndex('2026-12-01');
     var end = dayIndex('2027-01-14');
     var span = end - start;
     var x0 = 16, x1 = 344;
     function X(s){ return x0 + (dayIndex(s) - start) / span * (x1 - x0); }
-    var yTrack = 82;
+    var yTrack = 62;
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tlx" role="img" aria-label="12월 1일부터 2027년 1월 13일까지 일정 7건 타임라인">';
 
-    /* 월 밴드 */
+    /* 월 구간 막대 */
     var decX0 = X('2026-12-01'), decX1 = X('2027-01-01');
-    svg += '<rect class="tlx-band" x="' + decX0.toFixed(1) + '" y="14" width="' + (decX1-decX0).toFixed(1) + '" height="' + (H-42) + '" rx="10" opacity=".7"/>';
-    svg += '<rect class="tlx-band" x="' + (decX1+1).toFixed(1) + '" y="14" width="' + (x1-decX1-1).toFixed(1) + '" height="' + (H-42) + '" rx="10" opacity=".38"/>';
-    svg += '<text class="tlx-month" x="' + (decX0+7).toFixed(1) + '" y="27">2026.12</text>';
-    svg += '<text class="tlx-month" x="' + (decX1+6).toFixed(1) + '" y="27">2027.01</text>';
+    svg += '<text class="tlx-month" x="' + decX0.toFixed(1) + '" y="15">2026.12</text>';
+    svg += '<text class="tlx-month" x="' + (decX1+5).toFixed(1) + '" y="15">2027.01</text>';
+    svg += '<rect x="' + decX0.toFixed(1) + '" y="21" width="' + (decX1-decX0-1).toFixed(1) + '" height="5" rx="2.5" fill="var(--accent)" opacity=".30"/>';
+    svg += '<rect x="' + (decX1+1).toFixed(1) + '" y="21" width="' + (x1-decX1-1).toFixed(1) + '" height="5" rx="2.5" fill="var(--accent)" opacity=".14"/>';
 
     /* 주 눈금 */
     var ticks = ['2026-12-01','2026-12-08','2026-12-15','2026-12-22','2026-12-29','2027-01-05','2027-01-12'];
     for (var i=0;i<ticks.length;i++){
       var tx = X(ticks[i]), p = parts(ticks[i]);
-      svg += '<line class="tlx-tick" x1="' + tx.toFixed(1) + '" y1="' + (yTrack+9) + '" x2="' + tx.toFixed(1) + '" y2="' + (yTrack+14) + '"/>';
-      svg += '<text class="tlx-lab" x="' + tx.toFixed(1) + '" y="' + (yTrack+26) + '" text-anchor="middle">' + p.m + '/' + p.d + '</text>';
+      svg += '<line class="tlx-tick" x1="' + tx.toFixed(1) + '" y1="' + (yTrack+7) + '" x2="' + tx.toFixed(1) + '" y2="' + (yTrack+12) + '"/>';
+      svg += '<text class="tlx-lab" x="' + tx.toFixed(1) + '" y="' + (yTrack+24) + '" text-anchor="middle">' + p.m + '/' + p.d + '</text>';
     }
 
     /* 트랙 */
     svg += '<line class="tlx-track" x1="' + decX0.toFixed(1) + '" y1="' + yTrack + '" x2="' + x1.toFixed(1) + '" y2="' + yTrack + '"/>';
 
-    /* 오늘 */
+    /* 오늘 표시 */
     var ti = todayIndex();
     if (ti >= start && ti <= end){
       var tx2 = x0 + (ti - start)/span*(x1-x0);
-      svg += '<line class="tlx-today" x1="' + tx2.toFixed(1) + '" y1="' + (yTrack-30) + '" x2="' + tx2.toFixed(1) + '" y2="' + (yTrack+6) + '"/>';
-      svg += '<text class="tlx-today-t" x="' + tx2.toFixed(1) + '" y="' + (yTrack-34) + '" text-anchor="middle">오늘</text>';
+      svg += '<line class="tlx-today" x1="' + tx2.toFixed(1) + '" y1="30" x2="' + tx2.toFixed(1) + '" y2="' + (yTrack-6) + '"/>';
+      svg += '<circle cx="' + tx2.toFixed(1) + '" cy="' + yTrack + '" r="7" fill="none" stroke="var(--bad)" stroke-width="1.2" opacity=".55"/>';
     }
 
-    /* 이벤트 점 (위아래 두 줄로 교차 배치) */
+    /* 이벤트 점 (트랙 위·아래 교차) */
     var above = true;
     for (var j=0;j<EVENTS.length;j++){
       var e = EVENTS[j];
       if (dayIndex(e.date) < start || dayIndex(e.date) > end) continue;
       var ex = X(e.date);
-      var ey = above ? yTrack - 12 : yTrack + 12;
+      var ey = above ? yTrack - 13 : yTrack + 13;
       var tip = e.date.replace(/-/g,'.') + ' · ' + e.title + (e.h!=null ? ' ' + pad(e.h) + ':' + pad(e.mi) : ' 종일');
-      if (e.type === 'exam'){
-        svg += '<circle class="tlx-e-pulse" cx="' + ex.toFixed(1) + '" cy="' + yTrack + '" r="9"/>';
-      }
-      svg += '<line class="tlx-tick" x1="' + ex.toFixed(1) + '" y1="' + yTrack + '" x2="' + ex.toFixed(1) + '" y2="' + ey + '"/>';
-      svg += '<circle class="tlx-e hit" cx="' + ex.toFixed(1) + '" cy="' + ey + '" r="5" fill="' + TYPE_COLOR[e.type] + '" data-tip="' + tip + '" opacity="' + (diffOf(e.date) < 0 ? '.45' : '1') + '"/>';
+      svg += '<line class="tlx-tick" x1="' + ex.toFixed(1) + '" y1="' + yTrack + '" x2="' + ex.toFixed(1) + '" y2="' + (above ? ey+5 : ey-5) + '"/>';
+      svg += '<circle class="tlx-e hit" cx="' + ex.toFixed(1) + '" cy="' + ey + '" r="4.6" fill="' + TYPE_COLOR[e.type] + '" data-tip="' + tip + '" opacity="' + (diffOf(e.date) < 0 ? '.45' : '1') + '"/>';
       above = !above;
     }
     svg += '</svg>';
