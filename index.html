@@ -176,7 +176,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .autos{display:flex;flex-direction:column;gap:8px}
 .auto-card{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:var(--soft);display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
 .auto-card b{font-size:12px;display:block}
-.auto-card span{font-size:10.5px;color:var(--muted);grid-column:1}
+.auto-card .a-d{font-size:10.5px;color:var(--muted);grid-column:1}
 .auto-time{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .auto-time em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .auto-time i{font-style:normal;font-size:9.5px;color:var(--muted)}
@@ -190,8 +190,8 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .ico.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border:1px solid color-mix(in srgb,var(--good) 30%,transparent)}
 .ico.wait{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
 .ico.info{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
-.row-t{font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
-.row-d{font-size:10.5px;color:var(--muted)}
+.row-t{display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.row-d{display:block;font-size:10.5px;color:var(--muted)}
 .row-x{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
 /* ---------- footer ---------- */
 footer{margin-top:14px;padding:12px 4px 0;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.7}
@@ -692,7 +692,7 @@ footer a:hover{color:var(--text)}
         sub = '매일';
       }
       html += '<div class="auto-card"><b>' + a.title + '</b>' +
-              '<span>' + a.desc + ' · ' + sub + '</span>' +
+              '<span class="a-d">' + a.desc + ' · ' + sub + '</span>' +
               '<span class="auto-time">' + right + '</span></div>';
     }
     host.innerHTML = html;
