@@ -148,7 +148,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .tlx-lab{font-size:8px;fill:var(--muted)}
 .tlx-today{stroke:var(--bad);stroke-width:1.4;stroke-dasharray:3 3}
 .tlx-today-t{font-size:8px;fill:var(--bad);font-weight:700}
-.tlx-e{stroke:var(--card);stroke-width:1.6}
+.tlx-e{stroke:var(--card);stroke-width:1.6;cursor:pointer}
 .tlx-e-pulse{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}
 .legend-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:10.5px;color:var(--muted)}
 .legend-row span{display:flex;align-items:center;gap:5px}
@@ -596,7 +596,7 @@ footer a:hover{color:var(--text)}
       var ey = above ? yTrack - 13 : yTrack + 13;
       var tip = e.date.replace(/-/g,'.') + ' · ' + e.title + (e.h!=null ? ' ' + pad(e.h) + ':' + pad(e.mi) : ' 종일');
       svg += '<line class="tlx-tick" x1="' + ex.toFixed(1) + '" y1="' + yTrack + '" x2="' + ex.toFixed(1) + '" y2="' + (above ? ey+5 : ey-5) + '"/>';
-      svg += '<circle class="tlx-e hit" cx="' + ex.toFixed(1) + '" cy="' + ey + '" r="4.6" fill="' + TYPE_COLOR[e.type] + '" data-tip="' + tip + '" opacity="' + (diffOf(e.date) < 0 ? '.45' : '1') + '"/>';
+      svg += '<circle class="tlx-e" cx="' + ex.toFixed(1) + '" cy="' + ey + '" r="4.6" fill="' + TYPE_COLOR[e.type] + '" data-tip="' + tip + '" opacity="' + (diffOf(e.date) < 0 ? '.45' : '1') + '"/>';
       above = !above;
     }
     svg += '</svg>';
