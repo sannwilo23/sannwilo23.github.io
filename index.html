@@ -79,6 +79,12 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .tile-b{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;justify-content:center;min-width:0}
 .tile-f{font-size:10.5px;color:var(--muted);line-height:1.35}
 .tile-f b{color:var(--text)}
+.next-list{display:flex;flex-direction:column;gap:6px;width:100%}
+.next-row{display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:center;font-size:10.5px}
+.next-row .n-d{color:var(--muted);font-variant-numeric:tabular-nums}
+.next-row .n-t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-row .n-x{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.next-row.soon .n-x{color:var(--warn)}
 .ring{width:100%;max-width:104px;height:auto;display:block}
 .ring-bg{fill:none;stroke:var(--line)}
 .ring-fg{fill:none;stroke-linecap:round}
@@ -286,6 +292,14 @@ footer a:hover{color:var(--text)}
           </svg>
         </div>
         <div class="tile-f">완료 <b>7</b> · 남은 3</div>
+      </div>
+
+      <div class="tile">
+        <div class="tile-k">다음 3건</div>
+        <div class="tile-b" style="justify-content:flex-start">
+          <div class="next-list" id="nextTile"></div>
+        </div>
+        <div class="tile-f">D-Day 자동 계산</div>
       </div>
 
       <div class="tile wide">
@@ -734,6 +748,24 @@ footer a:hover{color:var(--text)}
     if (el) el.textContent = pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()) + ':' + pad(t.getUTCSeconds());
   }
 
+  /* ---------- 홈 다음 3건 ---------- */
+  function renderNext(){
+    var host = document.getElementById('nextTile');
+    if (!host) return;
+    var list = EVENTS.slice().sort(function(a,b){ return dayIndex(a.date) - dayIndex(b.date); });
+    var html = '', n = 0;
+    for (var i=0;i<list.length && n<3;i++){
+      var e = list[i], p = parts(e.date), d = diffOf(e.date);
+      if (d < 0) continue;
+      html += '<div class="next-row' + (d <= 7 ? ' soon' : '') + '">' +
+                '<span class="n-d">' + pad(p.m) + '/' + pad(p.d) + ' ' + weekdayOf(e.date) + '</span>' +
+                '<span class="n-t">' + e.title + '</span>' +
+                '<span class="n-x">' + ddayText(d) + '</span></div>';
+      n++;
+    }
+    host.innerHTML = html;
+  }
+
   /* ---------- 화면 전환 ---------- */
   var screens = [].slice.call(document.querySelectorAll('.screen'));
   var tabs = [].slice.call(document.querySelectorAll('.tb'));
@@ -755,7 +787,7 @@ footer a:hover{color:var(--text)}
     backBtn.hidden = (k === 'home');
     for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].dataset.go === k);
   }
-  function show(k){
+  function show(k, silent){
     var el = byKey(k);
     if (!el){ k = 'home'; el = byKey('home'); }
     var old = byKey(cur);
@@ -765,6 +797,9 @@ footer a:hover{color:var(--text)}
     el.classList.add('active');
     cur = k;
     chrome(k, el);
+    if (!silent){
+      try { history.replaceState(null, '', k === 'home' ? location.pathname + location.search : '#' + k); } catch(e){}
+    }
     try { window.scrollTo(0,0); } catch(e){}
   }
   document.addEventListener('click', function(e){
@@ -842,8 +877,14 @@ footer a:hover{color:var(--text)}
   renderAutos();
   renderAutoChips();
   renderDone();
+  renderNext();
   refreshRemain();
   tick();
+
+  if (location.hash){
+    var want = location.hash.replace('#','');
+    if (byKey(want)) show(want, true);
+  }
 
   var lastDay = new Date(Date.now() + KST).getUTCDate();
   setInterval(function(){
@@ -851,11 +892,11 @@ footer a:hover{color:var(--text)}
     var t = new Date(Date.now() + KST);
     if (t.getUTCDate() !== lastDay){
       lastDay = t.getUTCDate();
-      refreshDday(); renderTimeline(); renderList(); renderAutos(); renderAutoChips();
+      refreshDday(); renderTimeline(); renderList(); renderAutos(); renderAutoChips(); renderNext();
     }
   }, 1000);
   setInterval(refreshRemain, 30000);
-  chrome('home', byKey('home'));
+  chrome(cur, byKey(cur));
 })();
 </script>
 </body>
